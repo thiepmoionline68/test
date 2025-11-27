@@ -885,6 +885,7 @@
                 <p class="subtitle"></p>
                 <h2 class="section-title" style="color:#E2CBA9;">
                     <p>Trân Trọng Kính Mời</p>
+                    <p class="script-font" id="guest"></p>
                 </h2>
             </div>
 
@@ -1197,7 +1198,116 @@
     <script src="js/comment-reply.min.js" id="comment-reply-js" async="" data-wp-strategy="async"></script>
 
 
+<script>
+   const guestNames = {
+  "son": "Bạn Sơn Tít",
+  "linh": "Chị Ngọc Linh",
+  "lan": "Bạn Lan Và Người Thương",
+  "cogaidethuong": "Cô gái dễ thương",
+  "hiep": "Anh Hiệp Nguyễn",
+  "thao": "Bạn Thảo Xinh",
+  "ngocanh": "Chị Ngọc Ánh",
+  "duong": "Anh Dương Lê",
+  "hoang": "Bạn Hoàng Nguyễn",
+  "thanh": "Anh Thanh Tùng",
+  "huong": "Chị Thu Hương",
+  "tien": "Anh Quốc Tiến",
+  "trang": "Bạn Minh Trang",
+  "phuong": "Bạn Thanh Phương",
+  "phat": "Anh Minh Phát",
+  "quynh": "Bạn Quỳnh Cute",
+  "anhthu": "Chị Ánh Thư",
+  "anhkhoa": "Bạn Anh Khoa",
+  "nhu": "Bạn Bảo Như",
+  "phuc": "Anh Đức Phúc",
+  "truong": "Anh Văn Trường",
+  "my": "Bạn Mỹ Duyên",
+  "tuan": "Anh Tuấn Anh",
+  "tiennguyen": "Chị Thanh Tiên",
+  "hien": "Bạn Thu Hiền",
+  "mai": "Bạn Ngọc Mai",
+  "phuonganh": "Bạn Phương Anh",
+  "giang": "Chị Gia Giang",
+  "hoai": "Bạn Hoài Thương",
+  "han": "Bạn Tuệ Hân",
+  "quang": "Anh Bảo Quang",
+  "long": "Anh Quang Long",
+  "tinh": "Anh Hữu Tình",
+  "vy": "Bạn Khánh Vy",
+  "nghi": "Bạn Minh Nghi",
+  "yen": "Chị Khánh Yến",
+  "hieu": "Anh Văn Hiếu",
+  "hau": "Anh Gia Hậu",
+  "nhi": "Bạn Hải Nhi",
+  "thuy": "Bạn Thanh Thúy",
+  "chau": "Bạn Bích Châu",
+  "phong": "Anh Minh Phong",
+  "khanh": "Anh Đức Khánh",
+  "khang": "Bạn Gia Khang",
+  "bao": "Anh Hoàng Bảo",
+  "bich": "Chị Thu Bích",
+  "thu": "Bạn Ngọc Thu",
+  "camtu": "Chị Cẩm Tú",
+  "kimanh": "Bạn Kim Anh",
+  "minh": "Bạn Hồng Minh",
+  "ngoc": "Chị Thu Ngọc",
+  "lam": "Anh Quốc Lâm",
+  "dai": "Anh Hoàng Đại",
+  "huy": "Anh Minh Huy",
+  "nhan": "Bạn Nhật Nhàn",
+  "tam": "Bạn Anh Tâm",
+  "trinh": "Chị Mỹ Trinh",
+  "tuyet": "Chị Ngọc Tuyết",
+  "nga": "Bạn Thu Nga",
+  "ha": "Chị Minh Hà",
+  "luan": "Anh Hoàng Luân",
+  "hung": "Anh Quốc Hùng",
+  "thinh": "Anh Đức Thịnh",
+  "tri": "Anh Quang Trí",
+  "lamngoc": "Chị Lâm Ngọc",
+  "ngoctram": "Bạn Ngọc Trâm",
+  "tuananh": "Anh Tuấn Anh",
+  "thien": "Anh Xuân Thiện",
+  "kim": "Chị Ngọc Kim",
+  "tin": "Bạn Gia Tín",
+  "yenchi": "Bạn Yến Chi",
+  "kimngan": "Bạn Kim Ngân",
+  "thutrang": "Chị Thu Trang",
+  "quy": "Anh Minh Quý",
+  "hatrang": "Bạn Hà Trang",
+  "hanh": "Chị Minh Hạnh",
+  "diep": "Bạn Thu Diệp",
+  "dung": "Anh Minh Dũng",
+  "hieupham": "Anh Hiếu Phạm",
+  "linhchi": "Bạn Linh Chi",
+  "bichngoc": "Chị Bích Ngọc",
+  "thuytien": "Bạn Thủy Tiên",
+  "yennhi": "Bạn Yến Nhi",
+  "kimanh2": "Bạn Kim Ánh",
+  "dang": "Anh Hoài Đăng",
+  "duy": "Anh Minh Duy",
+  "lamanh": "Bạn Lâm Anh",
+  "huonggiang": "Chị Hương Giang",
+  "ngocthien": "Anh Ngọc Thiện",
+  "myanh": "Bạn Mỹ Anh",
+  "tienthanh": "Anh Tiến Thành",
+  "minhthu": "Bạn Minh Thư",
+  "thach": "Anh Hoàng Thạch",
+  "hoan": "Anh Văn Hoàn",
+  "quynhanh": "Chị Quỳnh Anh",
+  "anhthu2": "Chị Anh Thư",
+  "hoailinh": "Bạn Hoài Linh",
+  "thuong": "Bạn Dễ Thương",
+  "anhduy": "Anh Anh Duy",
+  "nhattan": "Anh Nhật Tân",
+  "tientrung": "Anh Tiến Trung"
+};
 
+// Lấy slug sau #
+const slug = window.location.hash.replace("#", "");
+const guestName = guestNames[slug] || "Quý khách";
+document.getElementById("guest").innerText = guestName;
+</script>
 
 
 
